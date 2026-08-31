@@ -1,9 +1,13 @@
 import express from 'express'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { inject } from '@vercel/analytics'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
+
+// Initialize Vercel Analytics
+inject()
 
 const app = express()
 
@@ -16,6 +20,10 @@ app.get('/', (req, res) => {
         <meta charset="utf-8"/>
         <title>Express + Bun ${process.versions.bun} on Vercel</title>
         <link rel="stylesheet" href="/style.css" />
+        <script>
+          window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        </script>
+        <script defer src="/_vercel/insights/script.js"></script>
       </head>
       <body>
         <nav>
